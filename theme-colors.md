@@ -9,6 +9,7 @@
 * Forest #194434
 * Navy #0C283F
 * Slate #727588
+* Cream #D9D3C4
 
 ### contrast and visability
 lighten or darken these hues to ensure contrast andreadability using standard accesability thresholds. Normal text should eb white or black.
