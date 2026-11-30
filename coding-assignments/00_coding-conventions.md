@@ -36,11 +36,14 @@ For notebooks in the coding-assignments folder
   * create the folder by adding a `data/.keep` file — the folder itself is tracked in git, but everything else inside `data/` is git-ignored
 * end every notebook with a `%store` of any variables later notebooks will need, followed by a run timestamp:
   ```python
+  ## Wrap up: store and report
   %store var1 var2
-  ### print code run date and time
   print(f"Code Done as of: {pd.Timestamp.now()}")
   ```
   * retrieve with
   ```python
   %store -r portfolio_dir assignments_dir img_dir posts_dir
   ```
+
+## Resources
+* *Hv plot color map options: * https://holoviews.org/user_guide/Colormaps.html
