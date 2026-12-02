@@ -63,7 +63,7 @@ rsconnect/
 .DS_Store
 
 #add R project files
-.Rproj
+*.Rproj
 
 # R Markdown render logs
 *.log
@@ -133,3 +133,6 @@ inputs/
 
 # Any file titled scratch with any extension (case insensitive)
 scratch.*
+
+### figures folders
+figures/
