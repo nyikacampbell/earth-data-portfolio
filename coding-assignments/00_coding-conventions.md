@@ -47,3 +47,9 @@ For notebooks in the coding-assignments folder
 
 ## Resources
 * *Hv plot color map options: * https://holoviews.org/user_guide/Colormaps.html
+
+
+## Tips
+* Line to fix bokeh not displaying #hvplot.extension("bokeh")
+
+* 
