@@ -11,8 +11,15 @@ Final portfolio assignment investigating NDVI as a predictor of seed germination
 - [x] pick 2 interactive plots
 - [x] make an all-species composite plot
 - [x] do some kind of statistical test
+- [ ] standardize plotting syntax and naming
 - [ ] write background
 - [ ] write about my results
+- [ ] export result notebook to html
+- [ ] Spellcheck notebook
+- [ ] Check store cells
+- [ ] update readme documentation
+- [ ] write the index blurb
+- [ ] push and test links to post
 
 *Longer-term Project to do*
 - [ ] get elevation data?
@@ -58,6 +65,7 @@ Final portfolio assignment investigating NDVI as a predictor of seed germination
 | `data/03_dem/` | 10m Niwot LTER DEM, unzipped by `03_calculate-coord-atributes.ipynb`. |
 | `figures/` | Model-check plot and parameter table written by `05_model-germ-ndvi.R`. |
 | `notebooks/` | All analysis notebooks and the R modeling script for this assignment. |
+| `99_results.ipynb` | 
 
 
 ### Script Descriptions
