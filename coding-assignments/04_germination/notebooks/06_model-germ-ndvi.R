@@ -1,22 +1,12 @@
 # PURPOSE AND USE:
-# Fits a binomial GLMM of germination success on mean NDVI, with crossed
-# random intercepts for location and species, checks model fit with
+# Fits a binomial GLMM of germination success on mean NDVI
 # easystats::performance, and writes the tidy coefficient table with
 # easystats::parameters.
 #
-# family = binomial, NOT quasibinomial: lme4::glmer requires a true
-# likelihood to integrate the random effects over, and quasi-families
-# (quasibinomial/quasipoisson) don't define one -- glmer errors with
-# "quasi-families cannot be used in glmer" if you try. Instead, dish-level
-# over-dispersion is absorbed with an observation-level random intercept,
-# (1 | row_id) -- one random effect per row -- which is the standard glmer
-# substitute for a quasi-family. check_overdispersion() below confirms it
-# worked.
-#
-# INPUT CONTRACT (produced by scratch.ipynb -- see the "Export dish-level
-# data for the R GLM" cell there):
-#   data/02_germination-data/derived-data/germ_ndvi_dish.csv :
-#     location, species, dish, num_germ, total_seeds, ndvi_mean
+# INPUT CONTRACT (produced by 05_analyze-germ-ndvi.ipynb):
+#   data/03_germination/05_dish-germination-ndvi.csv :
+#     location, species, dish, num_germ, total_seeds, ndvi_mean (plus other
+#     dish-level columns not used by this script)
 #
 # This script never writes to data/. Outputs go to output/tables/ and
 # output/figures/ and are reproducible by re-running this script.
@@ -25,7 +15,7 @@
 librarian::shelf(here, readr, dplyr, lme4, performance, parameters, see, clubSandwich)
 
 # PART 2: USER INPUTS ----
-dish_ndvi_path  <- here("coding-assignments", "04_germination", "data", "02_germination-data", "derived-data", "germ_ndvi_dish.csv")
+dish_ndvi_path  <- here("coding-assignments", "04_germination", "data", "03_germination", "05_dish-germination-ndvi.csv")
 out_params_path <- here("coding-assignments", "04_germination", "figures", "germ_ndvi_glm_parameters.csv")
 out_check_path  <- here("coding-assignments", "04_germination", "figures", "germ_ndvi_glm_check-model.png")
 
@@ -50,7 +40,7 @@ germ_ndvi_dish_working <- germ_ndvi_dish_raw %>%
 # so both get their own random intercept; (1 | row_id) is the
 # observation-level random effect standing in for quasibinomial dispersion.
 model <- glmer(
-  cbind(num_germ, not_germinated) ~ ndvi_mean + (1 | species) + (1 | row_id),
+  cbind(num_germ, not_germinated) ~ ndvi_mean +  species + (1 | row_id),
   data   = germ_ndvi_dish_working,
   family = binomial(link = "logit")
 )
@@ -58,7 +48,7 @@ model <- glmer(
 # PART 5: CHECK MODEL FIT (easystats::performance) ----
 # confirms the observation-level random effect actually soaked up the
 # over-dispersion (ratio should now sit close to 1)
-print(check_overdispersion(model))
+print(check_overdispersion(model)) 
 print(model_performance(model))
 
 check_plot <- check_model(model)
@@ -96,5 +86,41 @@ print(results_table)
 write_csv(as.data.frame(results_table), out_params_path)
 cat("Saved parameter table to:\n ", out_params_path, "\n")
 
-# PART 7: RUN SUMMARY ----
-message("Script done. Fit a binomial GLMM on ", nrow(germ_ndvi_dish_working), " dishes.")
+# PART 7: PER-SPECIES MODELS ----
+# Repeats PART 4 separately for each species -- pooling everyone into one
+# ndvi_mean slope (PART 4) assumes that slope is the same across species,
+# which may not hold. species drops out of each per-species formula since
+# every loop iteration only sees one level of it. Uses the model's own
+# (uncorrected) SEs -- no cluster-robust step here, unlike the pooled model.
+out_species_params_path <- here("coding-assignments", "04_germination", "figures", "germ_ndvi_glm_parameters_by-species.csv")
+
+species_list <- sort(unique(germ_ndvi_dish_working$species))
+cat("\nFitting per-species models for", length(species_list), "species:", paste(species_list, collapse = ", "), "\n")
+
+species_results <- lapply(species_list, function(sp) {
+  species_data <- germ_ndvi_dish_working %>% filter(species == sp)
+
+  species_model <- glm(
+    cbind(num_germ, not_germinated) ~ ndvi_mean,
+    data   = species_data,
+    family = binomial(link = "logit")
+  )
+
+  cat("\n---", sp, "---\n")
+  print(check_overdispersion(species_model))
+
+  species_table <- model_parameters(species_model)
+  as.data.frame(species_table) %>% mutate(species = sp, .before = 1)
+})
+
+species_results_table <- bind_rows(species_results)
+print(species_results_table)
+
+write_csv(species_results_table, out_species_params_path)
+cat("Saved per-species parameter table to:\n ", out_species_params_path, "\n")
+
+# PART 8: RUN SUMMARY ----
+message(
+  "Script done. Fit a pooled binomial GLMM and ", length(species_list),
+  " per-species GLMMs on ", nrow(germ_ndvi_dish_working), " dishes."
+)
