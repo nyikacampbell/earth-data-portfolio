@@ -9,7 +9,7 @@ Working as a field ecologist in California, Idaho, Montana, and Colorado I’ve 
 Though most of the world depends on plant ecosystems, our tools for predicting plant community change are crude. Local-scale data collection is costly and current big-data frameworks do not effectively connect large-extent data to management needs. I am excited to use Earth Data Science to bridge this gap by linking local-scale plant community data with broad-extent environmental data to better capture the complexity of ecosystem interactions. I hope to leverage Earth Data Science to illuminate trends though space and time, developing a scalable, cost-effective way to anticipate ecosystem change and support data-driven management practices, specifically around plant community ecology.
 
 ## Class Assignments
-*Below are summaries of some of my class assignments. Read more about each assignment below*
+*Read more about some of my projects below*
 
 ----
 ### [Greenness and Germination](portfolio-posts/germination_ndvi-report.html)
@@ -28,7 +28,7 @@ To investigate whether landscape greenness, as measured using the Normalized Dif
 
 Whooping cranes, *Grus americana*, are a majestic bird that migrates though the midwestern US during springtime to spend raise young in northern marshes before heading south for the winter. Thanks to dedicated captive breeding and reintroduction efforts these endangered birds are recovering from a population bottleneck of 21 non-migrating individuals in 1941 to over 70 migrating birds in 2025. Here you can follow the 2025 migration using public data from the [Global Biodiversity Information Facility](https://www.gbif.org/taxon/3HFDB). Read the full post about whooping crane migration [here](portfolio-posts/migration_whooping-crane).
 
-<embed type="text/html" src="img/post_migration_crane-map.html" width="600" height="500">
+<embed type="text/html" src="img/post_migration_crane-map.html" width="100%" height="500">
 
 ----
 ### [Temperature Trends in Missoula, Montana](portfolio-posts/climate_missoula-temperature)

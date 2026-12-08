@@ -16,25 +16,25 @@ body {
    tweak the var() values here or the sizes in _sass/_palette.scss. */
 h1 {
   font-family: var(--font-heading);
-  color: var(--color-heading);
+  color: var(--navy);
   font-size: var(--size-h1);
 }
 
 h2 {
   font-family: var(--font-heading);
-  color: var(--color-heading);
+  color: var(--olive);
   font-size: var(--size-h2);
 }
 
 h3 {
   font-family: var(--font-heading);
-  color: var(--color-subheading);
+  color: var(--ochre);
   font-size: var(--size-h3);
 }
 
 h4, h5, h6 {
   font-family: var(--font-heading);
-  color: var(--color-subheading);
+  color: var(--sage);
   font-size: var(--size-h4);
 }
 
