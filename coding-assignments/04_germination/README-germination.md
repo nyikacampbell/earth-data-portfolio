@@ -131,8 +131,3 @@ Final portfolio assignment investigating NDVI as a predictor of seed germination
 | `dem_path` | `04_prepare-dem-atributes.ipynb` | Path to the extracted DEM GeoTIFF. | `.../04_dem/nwt_dem_10/nwt_dem_10.tif` |
 | `results_df` | `04_prepare-dem-atributes.ipynb` | Elevation/slope/aspect sampled at a list of coordinate points. **Currently the 3 placeholder `site_1`/`site_2`/`site_3` example points, not yet the real germination collection sites.** | DataFrame; 3 rows |
 
-**Notes on this inventory (as of this check):**
-* `location_gdf` is documented as an output of `03_prepare-germ-data.ipynb` in that notebook's own header and is listed as an input of `05_analyze-germ-ndvi.ipynb`, but the notebook never actually builds it — only the plain `location_df` DataFrame exists, and `germ_loc_gdf` is the GeoDataFrame actually used for mapping. One cell in `03_prepare-germ-data.ipynb` (the static matplotlib export) still references `location_gdf` directly and will raise `NameError` on a clean run.
-* `boundary_outline`, `location_points`, and `location_labels` are stored by `03_prepare-germ-data.ipynb` but not currently recalled by any later notebook (`05_analyze-germ-ndvi.ipynb` rebuilds its own `boundary_outline` instead).
-* `04_prepare-dem-atributes.ipynb`'s outputs (`dem_dir`, `dem_path`, `results_df`) are not yet recalled by any other notebook — matches the still-open to-dos "get elevation data?" and "get slope and TPI from DEM" above.
-
