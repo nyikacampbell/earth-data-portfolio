@@ -11,15 +11,15 @@ Final portfolio assignment investigating NDVI as a predictor of seed germination
 - [x] pick 2 interactive plots
 - [x] make an all-species composite plot
 - [x] do some kind of statistical test
-- [ ] standardize plotting syntax and naming
-- [ ] write background
-- [ ] write about my results
-- [ ] export result notebook to html
-- [ ] Spellcheck notebook
-- [ ] Check store cells
-- [ ] update readme documentation
-- [ ] write the index blurb
-- [ ] push and test links to post
+- [x] standardize plotting syntax and naming
+- [x] write background
+- [x] write about my results
+- [x] export result notebook to html
+- [x] Spellcheck notebook
+- [x] Check store cells
+- [x] update readme documentation
+- [x] write the index blurb
+- [x] push and test links to post
 
 *Longer-term Project to do*
 - [ ] get elevation data?
@@ -38,17 +38,18 @@ Final portfolio assignment investigating NDVI as a predictor of seed germination
 04_germination/
 ├── data/                          # gitignored raw + derived inputs (tracked via data/.keep)
 │   ├── 01_boundary/                # Niwot LTER project-extent boundary (EDI download)
-│   ├── 01_ndvi/                    # MODIS NDVI rasters clipped to the boundary (AppEEARS download)
-│   ├── 02_germination-data/        # germination success + collection-location data, and derived-data/
-│   └── 03_dem/                     # 10m Niwot LTER digital elevation model (EDI download)
-├── figures/                        # generated map outputs excluding those saved directly to the website section of the repo
+│   ├── 02_ndvi/                    # MODIS NDVI rasters clipped to the boundary (AppEEARS download)
+│   ├── 03_germination/             # germination success + collection-location data, and derived-data/
+│   └── 04_dem/                     # 10m Niwot LTER digital elevation model (EDI download)
+├── figures/                        # generated map/model-check outputs excluding those saved directly to the website section of the repo
 ├── notebooks/                      # numbered analysis notebooks, run in order
-│   ├── 01_get-NDVI.ipynb
-│   ├── 02_prepare-germ-data.ipynb
-│   ├── 03_calculate-coord-atributes.ipynb
-│   ├── 04_analyze-germ-ndvi.ipynb
-│   ├── 05_model-germ-ndvi.R
-│   ├── 99_results.ipynb
+│   ├── 01_prepare-boundary-shapefile.ipynb
+│   ├── 02_prepare-modis-ndvi.ipynb
+│   ├── 03_prepare-germ-data.ipynb
+│   ├── 04_prepare-dem-atributes.ipynb
+│   ├── 05_analyze-germ-ndvi.ipynb
+│   ├── 06_model-germ-ndvi.R
+│   ├── 99_report.ipynb
 │   └── scratch.ipynb / scratch.md  # exploratory, not run-order dependent
 └── README-germination.md
 ```
@@ -59,25 +60,26 @@ Final portfolio assignment investigating NDVI as a predictor of seed germination
 | Item | Description |
 | --- | --- |
 | `data/` | Gitignored data folder; prefixes map each subfolder to the script that first processes it. |
-| `data/01_boundary/` | Niwot Ridge LTER project-extent shapefile, produced/unzipped by `01_get-NDVI.ipynb`. |
-| `data/01_ndvi/` | MODIS NDVI GeoTIFFs downloaded via AppEEARS, produced by `01_get-NDVI.ipynb`. |
-| `data/02_germination-data/` | Germination success and collection-location data, including `derived-data/`, prepared by `02_prepare-germ-data.ipynb`. |
-| `data/03_dem/` | 10m Niwot LTER DEM, unzipped by `03_calculate-coord-atributes.ipynb`. |
-| `figures/` | Model-check plot and parameter table written by `05_model-germ-ndvi.R`. |
+| `data/01_boundary/` | Niwot Ridge LTER project-extent shapefile, produced/unzipped by `01_prepare-boundary-shapefile.ipynb`. |
+| `data/02_ndvi/` | MODIS NDVI GeoTIFFs downloaded via AppEEARS, produced by `02_prepare-modis-ndvi.ipynb`. |
+| `data/03_germination/` | Germination success and collection-location data, including `derived-data/`, prepared by `03_prepare-germ-data.ipynb`; also holds the dish-level NDVI+germination csv exported by `05_analyze-germ-ndvi.ipynb` for `06_model-germ-ndvi.R`. |
+| `data/04_dem/` | 10m Niwot LTER DEM, unzipped by `04_prepare-dem-atributes.ipynb`. |
+| `figures/` | Map/plot outputs from `03_prepare-germ-data.ipynb` and `05_analyze-germ-ndvi.ipynb`, plus the model-check plot and parameter tables written by `06_model-germ-ndvi.R`. |
 | `notebooks/` | All analysis notebooks and the R modeling script for this assignment. |
-| `99_results.ipynb` | 
+| `99_report.ipynb` | Assembles final portfolio figures and text for the class presentation and write-up; exports itself to HTML in `portfolio-posts/`. |
 
 
 ### Script Descriptions
 
 | Script | Description |
 | --- | --- |
-| `01_get-NDVI.ipynb` | Downloads Niwot boundary and MODIS NDVI via AppEEARS, stacks rasters into one xarray dataset. |
-| `02_prepare-germ-data.ipynb` | Loads germination success and collection-location data, joins coordinates, maps collection sites. |
-| `03_calculate-coord-atributes.ipynb` | Samples elevation, slope, and aspect from the DEM at a list of coordinate points. |
-| `04_analyze-germ-ndvi.ipynb` | Joins germination data to NDVI rasters, averages by site/date, builds exploratory trend plots. |
-| `05_model-germ-ndvi.R` | Fits a binomial GLMM of germination success on mean NDVI, checks fit, writes the parameter table. |
-| `99_results.ipynb` | Assembles final portfolio figures and text for the class presentation and write-up. |
+| `01_prepare-boundary-shapefile.ipynb` | Unzips the Niwot Ridge LTER project-extent boundary and reprojects it to EPSG:4326 to match MODIS/satellite tiles. |
+| `02_prepare-modis-ndvi.ipynb` | Requests MODIS NDVI via the AppEEARS API clipped to the Niwot boundary, stacks the downloaded GeoTIFFs into one dated xarray dataset, slices to 2025, and averages May-August NDVI. |
+| `03_prepare-germ-data.ipynb` | Loads germination success and collection-location data, joins coordinates, aggregates by location/species, and maps collection sites. |
+| `04_prepare-dem-atributes.ipynb` | Samples elevation, slope, and aspect from the Niwot DEM at a list of coordinate points. **Currently runs on placeholder example points, not yet wired to the real germination collection sites** (see note below the inventory table). |
+| `05_analyze-germ-ndvi.ipynb` | Joins mean NDVI onto each germination geodataframe, builds the exploratory/report figures addressing the three research questions, and exports the dish-level NDVI+germination csv for `06_model-germ-ndvi.R`. |
+| `06_model-germ-ndvi.R` | Fits a binomial GLMM (and per-species GLMs) of germination success on mean NDVI, checks fit, and writes the parameter tables. |
+| `99_report.ipynb` | Assembles final portfolio figures and text for the class presentation and write-up; exports itself to HTML in `portfolio-posts/`. |
 | `scratch.ipynb` / `scratch.md` | Exploratory sandbox notebook and its to-do list; not part of the run-order sequence. |
 
 ## Style Guidelines
@@ -115,15 +117,22 @@ Final portfolio assignment investigating NDVI as a predictor of seed germination
 | `ndvi_downloader` | `02_prepare-modis-ndvi.ipynb` | AppEEARS downloader for MOD13Q1.061 NDVI (June-Aug, 2024-2027), clipped to `niwot_4326_gdf`. | `AppeearsDownloader(download_dir=.../02_ndvi/niwot_modis_ndvi_JJA_2024_2027)` |
 | `niwot_ndvi_xr` | `02_prepare-modis-ndvi.ipynb` | Combined xarray Dataset stacking all downloaded NDVI rasters by date. | `<xarray.Dataset> (date, y, x); NDVI` |
 | `niwot_ndvi_2025_xr` | `02_prepare-modis-ndvi.ipynb` | `niwot_ndvi_xr` sliced to 2025 dates only. | `<xarray.Dataset> (date, y, x); NDVI` |
-| `niwot_ndvi_2025_avg_xr` | `02_prepare-modis-ndvi.ipynb` | `niwot_ndvi_2025_xr` Averaged May-August. | `<xarray.Dataset> (date, y, x); NDVI` |
+| `niwot_ndvi_2025_avg_xr` | `02_prepare-modis-ndvi.ipynb` | `niwot_ndvi_2025_xr` averaged May-August. | `<xarray.Dataset> (date, y, x); NDVI` |
 | `germ_gdf` | `03_prepare-germ-data.ipynb` | Dish-level constant-treatment germination data joined to collection-site coordinates. | GeoDataFrame; CRS EPSG:4326 |
 | `germ_spp_gdf` | `03_prepare-germ-data.ipynb` | Germination proportion stats aggregated by location × species. | GeoDataFrame; CRS EPSG:4326 |
 | `germ_loc_gdf` | `03_prepare-germ-data.ipynb` | Germination proportion stats aggregated by location only. | GeoDataFrame; CRS EPSG:4326 |
-| `location_gdf` | `03_prepare-germ-data.ipynb` | Collection-location table (site codes, species present, coordinates) as a GeoDataFrame. | GeoDataFrame; CRS EPSG:4326 |
 | `fig_dir` | `03_prepare-germ-data.ipynb` | Folder for generated map/figure outputs for this assignment. | `.../04_germination/figures` |
 | `boundary_outline` | `03_prepare-germ-data.ipynb` | hvplot layer: Niwot boundary outline over Esri satellite tiles, zoomed to the collection-site extent. | `hv.Overlay` (WMTS + Polygons) |
 | `location_points` | `03_prepare-germ-data.ipynb` | hvplot layer: collection-site points (yellow squares) with location-code hover text. | `hv.Points` |
 | `location_labels` | `03_prepare-germ-data.ipynb` | hvplot layer: location-code text labels at each site. | `hv.Labels` |
 | `nwt_ylim` | `03_prepare-germ-data.ipynb` | Latitude bounds for a zoomed-in map extent, tighter than the full Niwot boundary so collection points are easier to see. | `(40.045, 40.065)` |
 | `nwt_xlim` | `03_prepare-germ-data.ipynb` | Longitude bounds for a zoomed-in map extent, tighter than the full Niwot boundary so collection points are easier to see. | `(-105.62, -105.58)` |
+| `dem_dir` | `04_prepare-dem-atributes.ipynb` | Folder holding the extracted 10m Niwot DEM GeoTIFF. | `.../04_germination/data/04_dem` |
+| `dem_path` | `04_prepare-dem-atributes.ipynb` | Path to the extracted DEM GeoTIFF. | `.../04_dem/nwt_dem_10/nwt_dem_10.tif` |
+| `results_df` | `04_prepare-dem-atributes.ipynb` | Elevation/slope/aspect sampled at a list of coordinate points. **Currently the 3 placeholder `site_1`/`site_2`/`site_3` example points, not yet the real germination collection sites.** | DataFrame; 3 rows |
+
+**Notes on this inventory (as of this check):**
+* `location_gdf` is documented as an output of `03_prepare-germ-data.ipynb` in that notebook's own header and is listed as an input of `05_analyze-germ-ndvi.ipynb`, but the notebook never actually builds it — only the plain `location_df` DataFrame exists, and `germ_loc_gdf` is the GeoDataFrame actually used for mapping. One cell in `03_prepare-germ-data.ipynb` (the static matplotlib export) still references `location_gdf` directly and will raise `NameError` on a clean run.
+* `boundary_outline`, `location_points`, and `location_labels` are stored by `03_prepare-germ-data.ipynb` but not currently recalled by any later notebook (`05_analyze-germ-ndvi.ipynb` rebuilds its own `boundary_outline` instead).
+* `04_prepare-dem-atributes.ipynb`'s outputs (`dem_dir`, `dem_path`, `results_df`) are not yet recalled by any other notebook — matches the still-open to-dos "get elevation data?" and "get slope and TPI from DEM" above.
 
