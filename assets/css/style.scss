@@ -11,11 +11,32 @@ body {
   font-size: 16px;
 }
 
-h1, h2, h3, h4, h5, h6 {
+/* ---- Markdown headings: # h1, ## h2, ### h3, #### h4 ----
+   Each level's font, color and size are set independently below;
+   tweak the var() values here or the sizes in _sass/_palette.scss. */
+h1 {
   font-family: var(--font-heading);
   color: var(--color-heading);
+  font-size: var(--size-h1);
 }
-h3, h4, h5, h6 { color: var(--color-subheading); }
+
+h2 {
+  font-family: var(--font-heading);
+  color: var(--color-heading);
+  font-size: var(--size-h2);
+}
+
+h3 {
+  font-family: var(--font-heading);
+  color: var(--color-subheading);
+  font-size: var(--size-h3);
+}
+
+h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-subheading);
+  font-size: var(--size-h4);
+}
 
 a, header h1 a        { color: var(--color-link); }
 a:hover, a:focus      { color: var(--color-link-hover); }
