@@ -13,10 +13,23 @@ Though most of the world depends on plant ecosystems, our tools for predicting p
 ## Class Assignments
 *Below are summaries of some of my class assignments. Read more about each assignment below*
 
-#### My First Map
-Here is a map of the John Marr Lab at the university of Colorado, Boulder Mountain Research Station where some of my current projects are.
+----
+#### [Greenness and Germination](portfolio-posts/germination_ndvi-report.html)
 
-<embed type="text/html" src="img/post_map_marrlab.html" width="100%" height="600">
+<img src="img/post_germination_growth-chamber.jpg" alt="Alpine seeds inside the a growth chamber under pink light. Inset: Germinating Erigeron seeds in a Petri Dish" style="width: 100%; max-width: 600px; height: auto;">
+
+ public data from the [MODIS Sattelite](https://www.earthdata.nasa.gov/data/catalog/lpcloud-mod13q1-061). Read the full post about NDVI and germination [here](portfolio-posts/germination_ndvi-report.html).
+
+<embed type="text/html" src="img/post_germination_Q3_ndvi-vs-germination_spp-dropdown.html" width="600" height="500">
+
+----
+#### [Whooping Crane Migration](portfolio-posts/migration_whooping-crane)
+
+<img src="img/post_migration_whooping-cranes.jpg" alt="Cranes in Nebraska, Photo by Nyika's Mom" style="width: 100%; max-width: 600px; height: auto;">
+
+Whooping cranes, *Grus americana*, are a majestic bird that migrates though the midwestern US during springtime to spend raise young in northern marshes before heading south for the winter. Thanks to dedicated captive breeding and reintroduction efforts these endangered birds are recovering from a population bottleneck of 21 non-migrating individuals in 1941 to over 70 migrating birds in 2025. Here you can follow the 2025 migration using public data from the [Global Biodiversity Information Facility](https://www.gbif.org/taxon/3HFDB). Read the full post about whooping crane migration [here](portfolio-posts/migration_whooping-crane).
+
+<embed type="text/html" src="img/post_migration_crane-map.html" width="600" height="500">
 
 ----
 #### [Temperature Trends in Missoula, Montana](portfolio-posts/climate_missoula-temperature)
@@ -30,12 +43,8 @@ Missoula, Montana has been warming about one-fifth of a degree C per decade (0.0
 <embed type="text/html" src="img/post_climate_missoula2-minmax.html" width="100%" height="600">
 
 ----
-#### [Whooping Crane Migration](portfolio-posts/migration_whooping-crane)
 
-<img src="img/post_migration_whooping-cranes.jpg" alt="Cranes in Nebraska, Photo by Nyika's Mom" style="width: 100%; max-width: 600px; height: auto;">
+#### My First Map
+Here is a map of the John Marr Lab at the university of Colorado, Boulder Mountain Research Station where some of my current projects are.
 
-Whooping cranes, *Grus americana*, are a majestic bird that migrates though the midwestern US during springtime to spend raise young in northern marshes before heading south for the winter. Thanks to dedicated captive breeding and reintroduction efforts these endangered birds are recovering from a population bottleneck of 21 non-migrating individuals in 1941 to over 70 migrating birds in 2025. Here you can follow the 2025 migration using public data from the [Global Biodiversity Information Facility](https://www.gbif.org/taxon/3HFDB). Read the full post about whooping crane migration [here](portfolio-posts/migration_whooping-crane).
-
-<embed type="text/html" src="img/post_migration_crane-map.html" width="600" height="500">
-
-----
+<embed type="text/html" src="img/post_map_marrlab.html" width="100%" height="600">
